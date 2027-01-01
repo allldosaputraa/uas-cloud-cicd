@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UAS Cloud Computing — CI/CD Deployment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">CloudOps<span class="dot">.</span></div>
+      <span class="badge">CI/CD Active</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Ujian Akhir Semester • Cloud Computing</p>
+      <h1>Automated Web Deployment dengan GitHub Actions</h1>
+      <p class="subtitle">
+        Projek web statis ini dideploy secara otomatis menggunakan pipeline CI/CD berbasis GitHub Actions menuju GitHub Pages setiap kali terdapat perubahan pada branch <code>main</code>.
+      </p>
+      <div class="meta-bar">
+        <div class="meta-item">
+          <span class="meta-label">Mahasiswa</span>
+          <strong>Abdul Askuri Aldo Saputra</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">NIM</span>
+          <strong>2302041198</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Kelas / Prodi</span>
+          <strong>Informatika 7B — FTI UNWAHA</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <span class="step-tag">01 • Source</span>
+        <h2>Version Control</h2>
+        <p>Seluruh kode sumber dikelola di repository GitHub untuk menjamin riwayat perubahan yang terstruktur dan dapat diaudit.</p>
+      </article>
+
+      <article class="card">
+        <span class="step-tag">02 • Pipeline</span>
+        <h2>GitHub Actions (.yml)</h2>
+        <p>Workflow otomatis berjalan saat terjadi event <code>push</code> ke branch utama untuk melakukan checkout dan packaging artifact.</p>
+      </article>
+
+      <article class="card">
+        <span class="step-tag">03 • Delivery</span>
+        <h2>Continuous Deployment</h2>
+        <p>Artifact hasil build langsung dipublikasikan ke endpoint HTTPS publik tanpa proses upload manual.</p>
+      </article>
+    </section>
+
+    <section class="status-panel">
+      <div>
+        <h3>Verifikasi Status Sistem</h3>
+        <p id="status-text">Pipeline siap menerima pembaruan kode otomatis.</p>
+      </div>
+      <button id="check-btn" type="button">Uji Respons Halaman</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2027 Abdul Askuri Aldo Saputra — UAS Cloud Computing</p>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById("check-btn");
+    const statusText = document.getElementById("status-text");
+    btn.addEventListener("click", () => {
+      const now = new Date().toLocaleTimeString("id-ID");
+      statusText.textContent = `Endpoint aktif dan merespons normal pada pukul ${now} WIB.`;
+    });
+  </script>
+</body>
+</html>
